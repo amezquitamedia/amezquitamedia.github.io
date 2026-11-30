@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Amezquita Media — Edición de video</title>
+  <meta name="description" content="Portafolio de edición de video de Amezquita Media.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Amezquita Media — Edición de video">
+  <meta property="og:description" content="Portafolio de edición de video.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' fill='%23fff' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#trabajos">Saltar a los trabajos</a>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#inicio" aria-label="Amezquita Media, inicio">
+      <span class="brand-mark">A</span><span class="brand-name">Amezquita Media</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#trabajos">Trabajos</a>
+      <a href="#estudio">Enfoque</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <p class="eyebrow reveal">Edición de video</p>
+      <h1 class="hero-title reveal">
+        Amezquita <em>Media</em>
+      </h1>
+      <p class="hero-sub reveal">Historias editadas para retener la mirada, de principio a fin.</p>
+      <a class="hero-cta reveal" href="#trabajos">
+        Ver trabajos
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+    </section>
+
+    <section class="work" id="trabajos" aria-labelledby="trabajos-titulo">
+      <div class="section-head">
+        <h2 id="trabajos-titulo" class="section-title">Trabajos</h2>
+        <div class="filters" id="filtros" role="tablist" aria-label="Filtrar por categoría"></div>
+      </div>
+
+      <div id="destacado"></div>
+      <div class="grid" id="grid"></div>
+
+      <div class="empty" id="vacio" hidden>
+        <p>Los trabajos se publicarán aquí muy pronto.</p>
+      </div>
+    </section>
+
+    <section class="studio" id="estudio">
+      <h2 class="studio-title">Nuestro <em>enfoque</em></h2>
+      <p class="studio-text">
+        Amezquita Media es un estudio de edición de video. Cada corte, cada ritmo y cada palabra en pantalla
+        se piensa para que el mensaje llegue claro y el espectador se quede hasta el final.
+      </p>
+    </section>
+
+    <section class="contact" id="contacto">
+      <p class="eyebrow">Contacto</p>
+      <h2 class="contact-title">¿Hablamos de tu <em>próximo video</em>?</h2>
+      <div class="contact-links">
+        <a class="contact-link" href="https://wa.me/message/S7U6EVO4XZHJG1" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al +57 301 628 4258">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c0 3.3 3 6.4 6.4 6.4l1.1-1.4-2-1-.9.8a4.5 4.5 0 0 1-2.9-2.9l.8-.9-1-2z" fill="currentColor" stroke="none"/></svg>
+          <span><small>WhatsApp</small>+57 301 628 4258</span>
+        </a>
+        <a class="contact-link" href="https://www.instagram.com/amezquitamedia/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+          <span><small>Instagram</small>@amezquitamedia</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="anio"></span> Amezquita Media</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
+
+  <!-- Reproductor -->
+  <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="player-titulo" hidden>
+    <div class="player-backdrop" data-cerrar></div>
+    <div class="player-box">
+      <button class="player-close" type="button" data-cerrar aria-label="Cerrar reproductor">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="player-frame" id="player-frame"></div>
+      <div class="player-info">
+        <div>
+          <p class="player-cat" id="player-cat"></p>
+          <h3 id="player-titulo"></h3>
+          <p class="player-desc" id="player-desc"></p>
+        </div>
+        <div class="player-nav">
+          <button type="button" id="prev" aria-label="Video anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <button type="button" id="next" aria-label="Video siguiente">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="videos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
