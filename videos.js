@@ -36,8 +36,8 @@ window.CATEGORIAS = [
 window.VIDEOS = [
   {
     titulo: "Julián Diasa - Cliente",
-    descripcion: "Video de YouTube en 16:9 para Julián Diasa: B-roll de cine, gráficas animadas y animaciones a medida.",
-    categoria: "YouTube",
+    descripcion: "Video de presentación en 16:9 de Julián Diasa: su trayectoria, sus eventos internacionales y su mentor, con B-roll de cine, gráficas y animaciones a medida.",
+    categoria: "Marca personal",
     formato: "horizontal",
     fuente: "videos/julian-diasa-youtube.mp4",
     miniatura: "miniaturas/julian-diasa-youtube.jpg",
