@@ -36,12 +36,11 @@ window.CATEGORIAS = [
 window.VIDEOS = [
   {
     titulo: "Julián Diasa - Cliente",
-    descripcion: "Apertura cinematográfica en 16:9 para el canal de YouTube de Julián Diasa.",
+    descripcion: "Video de YouTube en 16:9 para Julián Diasa: B-roll de cine, gráficas animadas y animaciones a medida.",
     categoria: "YouTube",
     formato: "horizontal",
-    fuente: "videos/julian-diasa-intro-youtube.mp4",
-    // Copia en Drive: https://drive.google.com/file/d/1QxNLId527Z5eF56qSvFeCK05dznH36AX/view
-    miniatura: "miniaturas/julian-diasa-intro-youtube.jpg",
+    fuente: "videos/julian-diasa-youtube.mp4",
+    miniatura: "miniaturas/julian-diasa-youtube.jpg",
     destacado: true,
   },
   {
