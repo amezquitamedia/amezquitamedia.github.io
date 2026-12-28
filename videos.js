@@ -36,11 +36,12 @@ window.CATEGORIAS = [
 window.VIDEOS = [
   {
     titulo: "Julián Diasa - Cliente",
-    descripcion: "Video de presentación en 16:9 de Julián Diasa: su trayectoria, sus eventos internacionales y su mentor, con B-roll de cine, gráficas y animaciones a medida.",
-    categoria: "Marca personal",
+    descripcion: "Video de ventas de alto impacto: más de 6 minutos en 16:9 pensados para retener y vender, con animaciones 3D, gráficas y diseño de sonido hechos a medida.",
+    categoria: "Negocios",
     formato: "horizontal",
-    fuente: "videos/julian-diasa-youtube.mp4",
-    miniatura: "miniaturas/julian-diasa-youtube.jpg",
+    fuente: "videos/julian-diasa-video-de-ventas.mp4",
+    // Original 4K en Drive: https://drive.google.com/file/d/1qJPUjcZTzJQddoRhMEWoX4ObKVKTP8VF/view
+    miniatura: "miniaturas/julian-diasa-video-de-ventas.jpg",
     destacado: true,
   },
   {
