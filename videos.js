@@ -46,12 +46,11 @@ window.VIDEOS = [
   },
   {
     titulo: "Llados - Cliente",
-    descripcion: "Reel de marca personal en formato básico.",
+    descripcion: "Reel de marca personal con subtítulos animados y ritmo dinámico.",
     categoria: "Marca personal",
     formato: "vertical",
-    fuente: "videos/llados-marca-personal.mp4",
-    // Copia en Drive: https://drive.google.com/file/d/1mLObBfC8V51-EJYU3i4eAb-0P8jrBCFE/view
-    miniatura: "miniaturas/llados-marca-personal.jpg",
+    fuente: "videos/llados-la-semilla.mp4",
+    miniatura: "miniaturas/llados-la-semilla.jpg",
   },
   {
     titulo: "Julián Diasa - Cliente",
