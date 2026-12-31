@@ -50,7 +50,7 @@ window.VIDEOS = [
     categoria: "Marca personal",
     formato: "vertical",
     fuente: "videos/llados-la-semilla.mp4",
-    miniatura: "miniaturas/llados-la-semilla.jpg",
+    miniatura: "miniaturas/llados-la-semilla-completo.jpg",
   },
   {
     titulo: "Julián Diasa - Cliente",
