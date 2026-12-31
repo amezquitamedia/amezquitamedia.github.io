@@ -13,30 +13,32 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261230b">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="styles.css?v=20261231f">
 </head>
 <body>
   <a class="skip" href="#trabajos">Saltar a los trabajos</a>
 
   <header class="nav" id="nav">
     <a class="brand" href="#inicio" aria-label="Amezquita Media, inicio">
-      <span class="brand-mark">A</span><span class="brand-name">Amezquita Media</span>
+      <span class="brand-mark vidrio"><b>A</b></span><span class="brand-name">Amezquita Media</span>
     </a>
-    <nav class="nav-links" aria-label="Secciones">
-      <a href="#trabajos">Trabajos</a>
-      <a href="#estudio">Enfoque</a>
-      <a href="#contacto">Contacto</a>
+    <nav class="nav-links vidrio grupo" id="secciones" aria-label="Secciones">
+      <div class="nav-fila">
+        <span class="ind" aria-hidden="true"></span>
+        <a href="#trabajos">Trabajos</a>
+        <a href="#estudio">Enfoque</a>
+        <a href="#contacto">Contacto</a>
+      </div>
     </nav>
   </header>
 
-  <main>
+  <main id="pagina">
     <section class="hero" id="inicio">
-      <p class="eyebrow reveal">Edición de video</p>
-      <h1 class="hero-title reveal">
-        Amezquita <em>Media</em>
-      </h1>
-      <p class="hero-sub reveal">Historias editadas para retener la mirada, de principio a fin.</p>
-      <a class="hero-cta reveal" href="#trabajos">
+      <p class="eyebrow">Edición de video</p>
+      <h1 class="hero-title" id="titulo">Amezquita <em>Media</em></h1>
+      <p class="hero-sub">Historias editadas para retener la mirada, de principio a fin.</p>
+      <a class="hero-cta vidrio" href="#trabajos">
         Ver trabajos
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
       </a>
@@ -45,11 +47,34 @@
     <section class="work" id="trabajos" aria-labelledby="trabajos-titulo">
       <div class="section-head">
         <h2 id="trabajos-titulo" class="section-title">Trabajos</h2>
-        <div class="filters" id="filtros" role="tablist" aria-label="Filtrar por categoría"></div>
       </div>
 
-      <div id="destacado"></div>
-      <div class="grid" id="grid"></div>
+      <!-- El trabajo destacado: solo y en grande, antes del arco -->
+      <div class="destacado" id="destacado" hidden>
+        <div class="dest-caja" id="dest-caja">
+          <span class="dar" id="dar-d" aria-hidden="true"><i class="gota vidrio"></i><svg viewBox="0 0 24 24"><path d="M8 5.200v13.600l11-6.800z"/></svg></span>
+        </div>
+        <div class="dest-pie" id="dest-pie">
+          <div><p class="cat" id="d-cat"></p><h3 id="d-nom"></h3></div>
+          <p class="desc" id="d-desc"></p>
+        </div>
+      </div>
+
+      <div class="abanico" id="abanico">
+        <div class="filters vidrio grupo" id="filtros" role="group" aria-label="Filtrar los reels por categoría"></div>
+        <div class="arco-caja" id="arco-caja">
+          <div class="arco" id="arco" role="group" aria-label="Reels: desliza o usa las flechas"><div class="penumbra" id="penumbra"></div></div>
+          <span class="dar" id="dar" aria-hidden="true"><i class="gota vidrio"></i><svg viewBox="0 0 24 24"><path d="M8 5.200v13.600l11-6.800z"/></svg></span>
+          <button type="button" class="flecha izq vidrio" id="fl-izq" aria-label="Trabajo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+          <button type="button" class="flecha der vidrio" id="fl-der" aria-label="Trabajo siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+        </div>
+        <div class="pie-arco" id="pie-arco">
+          <p class="cat" id="a-cat"></p>
+          <h3 id="a-nom"></h3>
+          <p class="desc" id="a-desc"></p>
+        </div>
+        <div class="marcas" id="marcas" aria-hidden="true"></div>
+      </div>
 
       <div class="empty" id="vacio" hidden>
         <p>Los trabajos se publicarán aquí muy pronto.</p>
@@ -68,7 +93,7 @@
       <p class="eyebrow">Contacto</p>
       <h2 class="contact-title">¿Hablamos de tu <em>próximo video</em>?</h2>
       <div class="contact-links">
-        <a class="contact-link" href="https://www.instagram.com/amezquitamedia/" target="_blank" rel="noopener">
+        <a class="contact-link vidrio" href="https://www.instagram.com/amezquitamedia/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
           <span><small>Instagram</small><span class="cv">@amezquitamedia</span></span>
         </a>
@@ -76,38 +101,67 @@
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" id="pie">
     <span>© <span id="anio"></span> Amezquita Media</span>
-    <a href="#inicio">Volver arriba ↑</a>
+    <a class="arriba vidrio" href="#inicio">Volver arriba <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
   </footer>
 
-  <!-- Reproductor -->
-  <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="player-titulo" hidden>
-    <div class="player-backdrop" data-cerrar></div>
-    <div class="player-box">
-      <button class="player-close" type="button" data-cerrar aria-label="Cerrar reproductor">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-      <div class="player-frame" id="player-frame"></div>
-      <div class="player-info">
-        <div>
-          <p class="player-cat" id="player-cat"></p>
-          <h3 id="player-titulo"></h3>
-          <p class="player-desc" id="player-desc"></p>
-        </div>
-        <div class="player-nav">
-          <button type="button" id="prev" aria-label="Video anterior">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-          </button>
-          <button type="button" id="next" aria-label="Video siguiente">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </button>
+  <!-- Lo que acompaña al video. Vive encima de la página, por debajo de la cabecera -->
+  <div class="escena" id="escena" role="dialog" aria-modal="true" aria-label="Video" tabindex="-1" hidden>
+    <video id="video" playsinline webkit-playsinline preload="auto" tabindex="-1"></video>
+    <div class="viva" id="viva">
+      <div class="incrustado" id="incrustado"></div>
+      <span class="salto izq" id="salto-izq" aria-hidden="true">−10 s</span>
+      <span class="salto der" id="salto-der" aria-hidden="true">+10 s</span>
+      <span class="pulso" id="pulso" aria-hidden="true"></span>
+      <span class="cargando" role="status" aria-label="Cargando"></span>
+      <div class="aviso" id="aviso" hidden>
+        <p>No se pudo cargar el video.</p>
+        <button class="boton vidrio" type="button" id="reintentar">Reintentar</button>
+      </div>
+      <div class="final" id="final" hidden>
+        <p class="final-titulo">¿Hablamos de tu <em>próximo video</em>?</p>
+        <a class="boton vidrio" href="https://www.instagram.com/amezquitamedia/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>@amezquitamedia</a>
+        <div class="final-mas">
+          <button type="button" class="boton fino vidrio" id="seguir"></button>
+          <button type="button" class="boton fino vidrio" id="otra-vez">Ver de nuevo</button>
         </div>
       </div>
     </div>
+
+    <span class="dar" id="dar-v" aria-hidden="true"><i class="gota vidrio"></i><svg viewBox="0 0 24 24"><path d="M8 5.200v13.600l11-6.800z"/></svg></span>
+    <div class="junto" id="junto">
+      <div class="linea" id="linea" role="slider" tabindex="0" aria-label="Avance del video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="hilo"><i id="cargado"></i><i id="visto"></i></div>
+        <div class="previa" id="previa"><div class="previa-cuadro" id="previa-cuadro"></div><span id="previa-hora">0:00</span></div>
+      </div>
+      <div class="nombre" id="nombre">
+        <p class="cat" id="n-cat"></p>
+        <h3 id="n-titulo"></h3>
+        <p class="desc" id="n-desc"></p>
+      </div>
+      <div class="mandos" id="mandos">
+        <button type="button" class="vidrio" id="b-play" aria-label="Reproducir"></button>
+        <button type="button" class="vidrio" id="b-mudo" aria-label="Silenciar"></button>
+        <span class="tiempo"><span id="t-actual">0:00</span><span id="t-total"></span></span>
+        <button type="button" class="vidrio" id="b-pleno" aria-label="Pantalla completa"></button>
+      </div>
+      <div class="pasar vidrio" id="pasar">
+        <button type="button" id="ant" aria-label="Video anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="cuenta" id="cuenta"></span>
+        <button type="button" id="sig" aria-label="Video siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p class="pista vidrio" id="pista" aria-hidden="true">Desliza para ver otro <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+      <button type="button" class="activar vidrio" id="activar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg>Activar sonido</button>
+      <button type="button" class="cerrar vidrio" id="cerrar" aria-label="Volver a los trabajos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
   </div>
 
-  <script src="videos.js?v=20261230b"></script>
-  <script src="app.js?v=20261230b"></script>
+  <!-- Reglas invisibles: con ellas app.js mide el texto y las zonas seguras del teléfono -->
+  <div class="escena regla" id="regla" aria-hidden="true"><div class="nombre"><p class="cat"></p><h3></h3><p class="desc"></p></div></div>
+  <div class="sonda" id="sonda" aria-hidden="true"></div>
+
+  <script src="videos.js?v=20261231f"></script>
+  <script src="app.js?v=20261231f"></script>
 </body>
 </html>

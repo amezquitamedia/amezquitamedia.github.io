@@ -5,7 +5,8 @@
    quitar, reordenar o reemplazar trabajos.
 
    • El ORDEN de la lista es el orden en que salen en la página
-     (el primero con  destacado: true  va arriba en grande).
+     (el que lleva  destacado: true  va aparte: solo y en
+     grande, antes del arco; los demás forman el arco).
    • Para quitar un video: borra su bloque { ... }, o ponle
      oculto: true  para guardarlo sin mostrarlo.
 
@@ -21,8 +22,21 @@
                     archivo:  "videos/mi-video.mp4"  (MP4 H.264 dentro de la carpeta videos/)
      miniatura    (opcional) "miniaturas/mi-video.jpg" o una URL.
                   YouTube, Vimeo y Drive la sacan solos si no pones nada.
-     destacado    true para el trabajo principal (solo uno)
+     destacado    true para el trabajo principal (solo uno). Sin ninguno,
+                  la sección empieza directamente en el arco.
      oculto       true para no mostrarlo
+
+   Extras opcionales (si faltan, la página funciona igual):
+     clip         "clips/mi-video.mp4": trozo corto y mudo. Ahora no se usa: nada se mueve
+                  hasta darle a reproducir (se enciende con MUESTRAS en app.js).
+     tira         "tiras/mi-video.jpg": cuadros en 10 columnas; son la vista previa que
+                  aparece al pasar por la línea de avance.
+     duracion     en segundos (29.7). Se enseña bajo la pieza y antes de cargar el video.
+
+   La fila se acomoda sola: da igual cuántos videos haya o en qué orden estén.
+   Con cinco o más da la vuelta sin fin. Los filtros solo mandan sobre el arco.
+   Cada trabajo tiene su enlace directo con el nombre del archivo de  fuente:
+     videos/llados-la-semilla.mp4  →  …/#ver-llados-la-semilla
    ============================================================ */
 
 window.CATEGORIAS = [
@@ -42,6 +56,9 @@ window.VIDEOS = [
     fuente: "videos/julian-diasa-video-de-ventas.mp4",
     // Original 4K en Drive: https://drive.google.com/file/d/1qJPUjcZTzJQddoRhMEWoX4ObKVKTP8VF/view
     miniatura: "miniaturas/julian-diasa-video-de-ventas.jpg",
+    clip: "clips/julian-diasa-video-de-ventas.mp4",
+    tira: "tiras/julian-diasa-video-de-ventas.jpg",
+    duracion: 381.3,
     destacado: true,
   },
   {
@@ -51,6 +68,9 @@ window.VIDEOS = [
     formato: "vertical",
     fuente: "videos/llados-la-semilla.mp4",
     miniatura: "miniaturas/llados-la-semilla-completo.jpg",
+    clip: "clips/llados-la-semilla-completo.mp4",
+    tira: "tiras/llados-la-semilla.jpg",
+    duracion: 29.7,
   },
   {
     titulo: "Julián Diasa - Cliente",
@@ -60,6 +80,9 @@ window.VIDEOS = [
     fuente: "videos/julian-diasa-antienvejecimiento.mp4",
     // Copia en Drive: https://drive.google.com/file/d/1N5pVpnGOE49S2IBZ1AGGAnmx-hR39ymM/view
     miniatura: "miniaturas/julian-diasa-antienvejecimiento.jpg",
+    clip: "clips/julian-diasa-antienvejecimiento.mp4",
+    tira: "tiras/julian-diasa-antienvejecimiento.jpg",
+    duracion: 101.3,
   },
   {
     titulo: "Filo Magnus - Cliente",
@@ -69,6 +92,9 @@ window.VIDEOS = [
     fuente: "videos/filo-magnus-datos-curiosos.mp4",
     // Copia en Drive: https://drive.google.com/file/d/1wVqdPlPfe5HGaJRdxdHiXzUi0RMfFQwc/view
     miniatura: "miniaturas/filo-magnus-datos-curiosos.jpg",
+    clip: "clips/filo-magnus-datos-curiosos.mp4",
+    tira: "tiras/filo-magnus-datos-curiosos.jpg",
+    duracion: 49.4,
   },
   {
     titulo: "Stefy - Cliente",
@@ -78,6 +104,9 @@ window.VIDEOS = [
     fuente: "videos/stefy-marca-personal.mp4",
     // Copia en Drive: https://drive.google.com/file/d/1oyoTq8Blg33JDU-mNRkB3UHe-spfgXlM/view
     miniatura: "miniaturas/stefy-marca-personal.jpg",
+    clip: "clips/stefy-marca-personal.mp4",
+    tira: "tiras/stefy-marca-personal.jpg",
+    duracion: 26.5,
   },
   {
     titulo: "Jan - Cliente",
@@ -87,6 +116,9 @@ window.VIDEOS = [
     fuente: "videos/jan-funnels.mp4",
     // Copia en Drive: https://drive.google.com/file/d/1pX-_0c_EIear4NbNBDGTe65wjMjnnsFK/view
     miniatura: "miniaturas/jan-funnels.jpg",
+    clip: "clips/jan-funnels.mp4",
+    tira: "tiras/jan-funnels.jpg",
+    duracion: 31.1,
   },
   {
     titulo: "Delia - Cliente",
@@ -96,6 +128,9 @@ window.VIDEOS = [
     fuente: "videos/delia-inmobiliaria.mp4",
     // Copia en Drive: https://drive.google.com/file/d/1pfc6yhlwaSP2Vks8vd9ejWg-yFy1PtPJ/view
     miniatura: "miniaturas/delia-inmobiliaria.jpg",
+    clip: "clips/delia-inmobiliaria.mp4",
+    tira: "tiras/delia-inmobiliaria.jpg",
+    duracion: 25.9,
   },
 
   // Para agregar otro, copia un bloque { ... } de arriba, pégalo aquí y cambia los datos.
