@@ -246,7 +246,8 @@ section { scroll-margin-top: calc(var(--nav, 72px) - 1px); }
 }
 .gota::before { padding: 1.5px; }
 .dar svg { position: relative; width: 43px; height: 43px; fill: #fff; stroke: #fff; stroke-width: 1.4; margin-left: 2px; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.42)); }
-.dar.hunde { scale: 0.9; transition-duration: 0.1s; } .dar.hunde .gota::after { opacity: 1; --mx: 34%; --my: 14%; transition-duration: 0.1s; }
+/* al tocar la tarjeta el botón solo se enciende: si además se encogiera, rebotaría al crecer con ella */
+.dar.hunde .gota::after { opacity: 1; --mx: 34%; --my: 14%; transition-duration: 0.1s; }
 .viendo .dar, .viendo .flecha { z-index: 13; }
 .flecha { position: absolute; z-index: 3; top: 50%; width: 54px; height: 54px; margin-top: -27px; display: grid; place-items: center; font-size: 23px; --v-cuerpo: rgba(0,0,0,0.16); }
 .arco-caja .flecha { transition: translate 0.4s var(--ease), scale 0.4s var(--ease), box-shadow 0.35s; } /* su opacidad ya la lleva app.js cuadro a cuadro */
@@ -369,9 +370,9 @@ video::-webkit-media-controls-start-playback-button { display: none; }
 .escena:not(.llego) .junto > * { opacity: 0; pointer-events: none; transition: opacity 0.18s; }
 /* La X, los botones de pasar y el de reproducir: su sitio lo da app.js, siempre con la pieza */
 .pasar, .cerrar, .escena .dar { will-change: transform; }
-.escena .dar { left: 0; top: 0; } .escena .dar > * { opacity: 0; transition: opacity 0.2s, scale 0.45s var(--ease); } .escena.parado.llego .dar > * { opacity: 1; }
+.escena .dar { left: 0; top: 0; } .escena .dar > * { opacity: 0; transition: opacity 0.2s, scale 0.45s var(--ease); } .escena.parado.llego .dar > *, .escena.abre .dar > * { opacity: 1; } .escena.abre .dar > * { transition: none; scale: none !important; }
 /* Al pulsarlos se hunde lo de dentro: encoger la caja, que está puesta con transform, la llevaría hacia la esquina */
-.escena .dar.hunde { scale: none; } .escena .dar.hunde > * { scale: 0.9; transition-duration: 0.2s, 0.1s; }
+.escena .dar.hunde > * { scale: 0.9; transition-duration: 0.2s, 0.1s; }
 .cerrar.vidrio:not(:disabled):active { translate: none; scale: none; } .cerrar svg { transition: scale 0.25s var(--ease); } .cerrar:active svg { scale: 0.86; }
 /* con el dedo tirando del video, lo demás se aparta */
 .escena.aparta .cerrar { transition: none; }

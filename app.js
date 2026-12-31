@@ -330,7 +330,7 @@
   function seVe(q, ver) { if (ver === q.ver) return; q.ver = ver; q.el.style.display = ver ? "" : "none"; if (!ver) { pararClip(q); if (q !== act) limpiar(q); } }
   // Con el video delante y todo a oscuras, en cada cuadro solo se tocan el sitio y la luz de lo que se ve: la pieza que
   // sale, la que entra y los botones que las acompañan. La página de atrás ni se calcula ni se dibuja
-  let hondo = false;
+  let hondo = false, abriendo = false; // abriendo: la pieza crece quieta y su botón de reproducir viaja con ella
   const pon = (el, k, v) => { const m = el.pu || (el.pu = {}); if (m[k] !== v) { m[k] = v; el.style[k] = v; } };
   const topDe = (q) => (q === qd ? P.topD : P.top) - scrollY;
   function pintaViendo(vuelan) {
@@ -347,7 +347,7 @@
     if (vuelo) return; // ya va solo
     if (hondo !== (viendo && !cerrando && ap > 0.999)) { hondo = !hondo; if (!hondo) $("#pagina").classList.remove("tapada"), nav.classList.remove("plana"); }
     else if (hondo) return pintaViendo();
-    pintaTodo(); if (viendo && !cerrando) clava(deO(E)); if (hondo) { $("#pagina").classList.add("tapada"); nav.classList.add("plana"); }
+    pintaTodo(); if (viendo) clava(deO(E)); if (hondo) { $("#pagina").classList.add("tapada"); nav.classList.add("plana"); }
   }
   function pintaTodo() {
     const e = ap, sv = viendo ? deO(E) : 0, abierto = e > 0.999;
@@ -359,7 +359,7 @@
       const casa = { x: 0, y: P.dh / 2 + (1 - en) * P.vh * 0.07, s: mix(0.86, 1, en), r: 0, o: 0 }, ver = m === "viene" || (m === "suya" && abierto) ? l.a < 1 : en > 0.004;
       seVe(qd, ver); destCaja.classList.toggle("encima", viendo && k > 0);
       if (ver) { poner3D(qd, casa, l, k, P.topD - scrollY); qd.el.style.opacity = m === "viene" ? lim((e - 0.75) * 4, 0, 1).toFixed(3) : lim(en * 1.6, 0, 1).toFixed(3); }
-      velo(darD, lim(1 - e * 5, 0, 1) * lim(en * 1.4 - 0.4, 0, 1), tenue.d);
+      velo(darD, (abriendo && mundo === "d" ? 0 : lim(1 - e * 5, 0, 1)) * lim(en * 1.4 - 0.4, 0, 1), tenue.d);
       pieD.style.opacity = (lim(1 - e * 3.2, 0, 1) * en).toFixed(3);
     }
     if (P.n) {
@@ -386,7 +386,7 @@
       const enL = letra < 0.3 ? 1 - letra / 0.3 : lim((letra - 0.32) / 0.68, 0, 1), enM = sale(lim(fila[mod(cerca, n)].en, 0, 1)) * enL;
       if (letra >= 0.3) presencia = { b: lim(1 - fr * 3.4, 0, 1) * (c < 1 ? fila[mod(cerca, n)].asienta : 1), t: lim(1 - fr * 2.7, 0, 1) }; // al apagarse por un filtro, parten de como se les veía
       if (letra >= 0.3) dar.style.left = `calc(50% + ${n2(P.fijo[mod(cerca, n)])}px)`, dar.style.top = `calc(50% + ${P.dy}px)`; // clavado en el centro de la activa: cambia de sitio solo apagado
-      velo(dar, presencia.b * lim(1 - e * 5, 0, 1) * (letra < 0.3 ? enM * enL : sale(lim(fila[mod(cerca, n)].en, 0, 1))), tenue.a); // se apaga antes que la pieza y vuelve con ella, cuando ya casi ha llegado
+      velo(dar, presencia.b * (abriendo && mundo === "a" ? 0 : lim(1 - e * 5, 0, 1)) * (letra < 0.3 ? enM * enL : sale(lim(fila[mod(cerca, n)].en, 0, 1))), tenue.a); // se apaga antes que la pieza y vuelve con ella, cuando ya casi ha llegado
       pieArco.style.opacity = (presencia.t * lim(1 - e * 3.2, 0, 1) * enM).toFixed(3);
       const fl = lim(1 - e * 4, 0, 1) * enM, hay = (k) => (P.bucle ? 1 : lim(k * 1.8, P.lado ? 0.3 : 0, 1)); marcas.style.opacity = fl.toFixed(3);
       if (letra >= 0.3) [["#fl-izq", s], ["#fl-der", n - 1 - s]].forEach(([k, q]) => { const b = $(k), h = hay(q), o = fl * h; b.h = h; b.style.opacity = o.toFixed(3); b.style.visibility = o > 0.004 ? "" : "hidden"; });
@@ -608,6 +608,8 @@
     const m = marco(q), n = q.f.movil ? [-32, 32] : [42, 22], x = m.w / 2 + mix(n[0], q.F.X[0], fp), y = (-m.w * q.h) / q.w / 2 + mix(n[1], q.F.X[1], fp), t = q.F.gira ? 90 * G * fp : 0;
     return [m.x + x * Math.cos(t) - y * Math.sin(t), m.y + x * Math.sin(t) + y * Math.cos(t)];
   }
+  const puntoDe = (q, x, y) => { const p = new DOMMatrix(q.tr).transformPoint(new DOMPoint(x, y)); return [p.x / p.w, p.y / p.w + topDe(q)]; }, medioDe = (q) => puntoDe(q, q.w / 2, q.h / 2);
+  const enCamino = () => ap < 1 && act && act.tr; // crece o encoge: el botón y la X van pegados a ella hasta el último cuadro. Si se soltaran antes de que acabe, darían un salto
   const centro = (q) => { const m = marco(q); return [m.x, m.y]; };
   const enEscena = (p) => { const [x, y] = puesto && puesto.gira ? [p[1], P.vw - p[0]] : p; return `translate(${n2(x)}px,${n2(y)}px)`; }; // de la pantalla a la escena, que puede estar girada
   const entreDos = (sv, f) => { const i = Math.floor(sv), p = sv - i, u = f(vista[mod(i, VN)]); if (p < 1e-5) return u; const v = f(vista[mod(i + 1, VN)]); return [mix(u[0], v[0], p), mix(u[1], v[1], p)]; };
@@ -625,7 +627,9 @@
   };
   function clava(sv) {
     if (!vista.length) return;
-    const k = luzX(sv); pon(equis, "transform", enEscena(suX(sv))); pon(equis, "opacity", k > 0.999 ? "" : `calc(var(--o) * ${n2(k)})`); pon(darV, "transform", enEscena(entreDos(sv, centro))); pon(pildoraV, "transform", sitioDePildora(sv));
+    const k = luzX(sv), va = enCamino(); let x = suX(sv);
+    if (va) { const m = medioDe(act), c = puntoDe(act, act.w, 0), e = esquina(act), f = marco(act), t = act.F.gira ? 90 * G * fp : 0, w = f.w / 2, h = (w * act.h) / act.w; x = [c[0] + e[0] - f.x - w * Math.cos(t) - h * Math.sin(t), c[1] + e[1] - f.y - w * Math.sin(t) + h * Math.cos(t)]; pon(darV, "transform", enEscena(m)); } else pon(darV, "transform", enEscena(entreDos(sv, centro)));
+    pon(equis, "transform", enEscena(x)); pon(equis, "opacity", k > 0.999 ? "" : `calc(var(--o) * ${n2(k)})`); pon(pildoraV, "transform", sitioDePildora(sv));
   }
   // Pulsada con el ratón, la píldora se queda donde está hasta que el ratón se aparta: se puede pulsar seguido sin perseguirla
   function ase() { if (lleno || !puesto || puesto.movil) return; const c = pildoraV.getBoundingClientRect(); delete tramos.suelta; asida = { x: c.left, y: c.top, k: 1, c }; }
@@ -667,7 +671,6 @@
     let n = 0; tBaja = setInterval(() => { vid.volume = v0 * Math.max(0, 0.6 - ++n * 0.12); if (n >= 5) { clearInterval(tBaja); vid.pause(); } }, 16);
   }
 
-  // Abre una pieza y la pone en marcha. Se llama dentro del toque: así el sonido arranca también en iPhone
   let turno = 0;
   function poner(q, sigue, quieta) { // quieta: se abre sin arrancar, con su botón (enlace directo, adelante del navegador)
     act = q; parado = !!quieta; quiereVer = false; clearTimeout(tReposa);
@@ -712,7 +715,7 @@
   // Deja puesto todo lo que acompaña a la pieza que se ve
   function viste() {
     const v = act.v; $("#final").hidden = $("#aviso").hidden = true;
-    escena.classList.remove("acabado", "con-tira", "espera", "quieto", "cambia"); escena.classList.toggle("incrusta", v.tipo !== "archivo"); escena.classList.toggle("parado", parado); escena.classList.add("llego");
+    escena.classList.remove("acabado", "con-tira", "espera", "quieto", "cambia"); escena.classList.toggle("incrusta", v.tipo !== "archivo"); escena.classList.toggle("parado", parado); escena.classList.add("llego"); abriendo = false; escena.classList.remove("abre");
     acompanar(cuadroDe(act)); ultimoSeg = -1; cargado.style.transform = "scaleX(0)"; pintarTiempo(!parado || tiene() ? vid.currentTime || 0 : 0);
     $("#activar").hidden = !(!parado && v.tipo === "archivo" && vid.muted && !mudo); pintarBotones();
   }
@@ -818,7 +821,7 @@
     });
   }
   const hasta = (i) => { const d = i - mod(dest, P.n); return P.bucle ? vuelta(d, P.n) : d; }; // del sitio de ahora al i, por el camino corto
-  function abrir(q, sinRuta, quieta = sinRuta) {
+  function abrir(q, sinRuta, quieta = true) { // se abre quieta: cargar y arrancar el video mientras crece la frenaba. Se reproduce al tocarla
     if (viendo && !cerrando) return;
     let desde = 0;
     if (cerrando) { // la misma pieza vuelve a crecer desde donde iba; otra espera a que esta llegue a su sitio
@@ -833,7 +836,8 @@
     document.documentElement.classList.add("viendo");
     if (!sinRuta) try { history.scrollRestoration = "manual"; history.pushState({ pieza: 1 }, "", `#ver-${q.v.slug}`); } catch (e) {}
     const otra = anda[q.grande ? "a" : "d"]; if (otra && otra.clip) otra.clip.pause(); // el clip del otro bloque se queda quieto bajo la penumbra
-    ap = desde; acompanar(q.f); poner(q, desde > 0, quieta && !desde);
+    ap = desde; acompanar(q.f); poner(q, desde > 0, quieta); abriendo = quieta && !desde;
+    if (abriendo) escena.classList.add("abre"); if (!act.tr) pintaTodo(); clava(deO(E)); // ya en su sitio antes de que se vea
     alPie().forEach((f) => (f.inert = true));
     escena.focus({ preventScroll: true });
     tramo("ap", ap, 1, 680, crece, (x) => (ap = x));
@@ -883,7 +887,7 @@
     salirNativo();
     if (ap > 0.99) { llevaPagina(act, !cruzo); pintar(); } // si la página se movió por detrás, su sitio vuelve a la pantalla mientras todo está a oscuras
     alPie().forEach((f) => (f.inert = false));
-    escena.classList.add("sale"); escena.classList.remove("llego", "espera", "cambia", "aparta", "asida"); pulso = null; cruzo = false; asida = null;
+    abriendo = false; escena.classList.add("sale"); escena.classList.remove("abre", "llego", "espera", "cambia", "aparta", "asida"); pulso = null; cruzo = false; asida = null;
     piezas.forEach((q) => { if (q !== act && (!q.ver || +q.el.style.opacity < 0.01)) { limpiar(q); seVe(q, false); } }); // las de al lado vuelven a su portada antes de que se las vea
     clearTimeout(tQuieto); clearTimeout(tEspera); clearInterval(tVol); vid.pause(); incr.innerHTML = "";
     if (!tiene()) act.lleno.classList.remove("esta");
@@ -1350,6 +1354,6 @@
   if (directo) { // enlace directo a un trabajo
     try { history.replaceState(null, "", ruta()); } catch (e) {}
     raw = 2; piezas.forEach((o) => (o.en = 1)); const q = alMedio(directo);
-    scrollTo({ top: Math.round(cima(q.grande || !destacado ? seccion : abanico) + scrollY - P.nav + 1), behavior: "instant" }); medir(); abrir(q, false, true);
+    scrollTo({ top: Math.round(cima(q.grande || !destacado ? seccion : abanico) + scrollY - P.nav + 1), behavior: "instant" }); medir(); abrir(q);
   }
 })();
