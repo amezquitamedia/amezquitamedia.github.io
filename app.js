@@ -77,12 +77,12 @@
   const destacado = todos.find((v) => v.destacado) || null, reels = todos.filter((v) => v !== destacado);
   const usadas = categorias.filter((c) => reels.some((v) => v.categoria === c.nombre)); // los filtros son del arco
   let filtro = "Todos";
-  let lista = []; // lo que se recorre al ver un video, en el orden de la página: el destacado y luego los reels del arco
+  let lista = []; // lo que se recorre al ver un video, en el orden de la página: los reels del arco y luego el destacado
 
   /* ============================================================
      El destacado y el arco
      ------------------------------------------------------------
-     El destacado va solo y en grande; debajo, el arco: una fila que se pasa de un lado a otro.
+     Primero el arco y debajo el destacado, solo y en grande. El arco: una fila que se pasa de un lado a otro.
      Todo sale de tres números: por dónde va el arco (D), por dónde va el recorrido cuando se ve
      un video (E: destacado, primer reel, segundo…) y cuánto está abierta la pieza (ap: 0 en su
      sitio, 1 viéndose). El sitio, el giro, el tamaño y la luz de cada pieza son una función
@@ -136,7 +136,7 @@
   function colocar(nueva) {
     const va = viendo && !nueva && P.O ? deO(E) : dv; // por dónde iba el recorrido, para seguir desde ahí con las medidas nuevas
     const vs = reels.filter((v) => filtro === "Todos" || v.categoria === filtro), m = vs.length;
-    lista = (destacado ? [destacado] : []).concat(vs); VN = lista.length;
+    lista = vs.concat(destacado ? [destacado] : []); VN = lista.length;
     $("#vacio").hidden = todos.length > 0; $("#filtros").hidden = usadas.length < 2; $("#destacado").hidden = !destacado; abanico.hidden = !m;
     medir(); P.m = m; P.bucle = m >= 5; P.grupo = m > 0 && m < 5; // cada video es una sola pieza: con pocos no da la vuelta y se colocan como grupo
     const era = fila.length ? fila[mod(dest, fila.length)].v : null;
@@ -148,20 +148,20 @@
     // el destacado: todo el ancho del contenido, mientras quepa con su título y su texto
     if (destacado) {
       const ar = destacado.vertical ? V916 : 1 / V916, ancho = P.vw - 2 * P.pad; let w = Math.min(ancho, P.vh);
-      $("#d-cat").textContent = ["Trabajo destacado", destacado.duracion ? reloj(destacado.duracion) : ""].filter(Boolean).join("  ·  ");
+      $("#d-cat").textContent = [destacado.rotulo || "Trabajo destacado", destacado.duracion ? reloj(destacado.duracion) : ""].filter(Boolean).join("  ·  ");
       $("#d-nom").textContent = destacado.titulo; $("#d-desc").textContent = destacado.descripcion || "";
       for (let i = 0; i < 3; i++) {
         seccion.style.setProperty("--dw", `${w}px`); destCaja.style.height = `${w / ar}px`;
-        const alto = P.vh - P.nav - (cima(destCaja) - cima(seccion)) - (base(pieD) - base(destCaja)) - (P.vw < 760 ? 14 : 24);
+        const alto = P.vh - P.nav - (cima(destCaja) - cima($("#destacado"))) - (base(pieD) - base(destCaja)) - (P.vw < 760 ? 14 : 24);
         w = Math.floor(Math.min(ancho, Math.max(alto, Math.min(240, P.vh * 0.62)) * ar));
       }
       seccion.style.setProperty("--dw", `${w}px`); P.dh = Math.round(w / ar); destCaja.style.height = `${P.dh}px`; qd.aw = w;
-      qd.el.setAttribute("aria-label", `Reproducir: ${destacado.titulo}. Trabajo destacado${destacado.duracion ? `. Dura ${reloj(destacado.duracion)}` : ""}`); qd.el.tabIndex = 0;
+      qd.el.setAttribute("aria-label", `Reproducir: ${destacado.titulo}. ${destacado.rotulo || "Trabajo destacado"}${destacado.duracion ? `. Dura ${reloj(destacado.duracion)}` : ""}`); qd.el.tabIndex = 0;
     } else seccion.style.removeProperty("--dw");
 
     if (n) {
       const lado = abanico.classList.contains("al-lado"); abanico.classList.remove("al-lado"); // se mide sin desplazar; el texto de antes sigue en su sitio hasta apagarse
-      const alto = P.vh - P.nav - (cima(caja) - cima(destacado ? abanico : seccion)) - (base(marcas) - base(caja)) - (P.vw < 760 ? 10 : 20); abanico.classList.toggle("al-lado", lado);
+      const alto = P.vh - P.nav - (cima(caja) - cima(seccion)) - (base(marcas) - base(caja)) - (P.vw < 760 ? 10 : 20); abanico.classList.toggle("al-lado", lado);
       P.H = Math.round(lim(alto, 220, Math.min(760, P.vw * 1.25))); caja.style.height = `${P.H}px`;
     }
     medir(); const H = P.H; P.per = Math.max(1000, H * 2.5); P.ga = lim(P.vw * 0.022, 14, 36);
@@ -221,7 +221,7 @@
   // Los filtros se apagan al acercarse al menú y ya no están cuando llegarían a tocarlo. Van con el dedo, sin tiempos
   function velaFiltros() {
     const f = $("#filtros"), e = P.choca ? suave(lim((P.fTop - scrollY - P.fTecho - 3) / 21, 0, 1)) : 1; if (e === P.fe) return; P.fe = e;
-    f.style.opacity = e === 1 ? "" : e.toFixed(3); f.style.scale = e === 1 ? "" : mix(0.96, 1, e).toFixed(4); f.style.visibility = e ? "" : "hidden";
+    f.style.opacity = e === 1 ? "" : e.toFixed(3); f.style.visibility = e ? "" : "hidden";
   }
 
   // La separación que se ve es siempre la misma, aunque cada pieza tenga otro ancho, otro giro y otra distancia
@@ -860,8 +860,8 @@
   function llevaPagina(q, laxo) { // laxo: basta con que más de media pieza siga a la vista
     const c = q.grande ? destCaja : caja;
     if (laxo && Math.min(base(c), P.vh) - Math.max(cima(c), P.nav) > c.offsetHeight * 0.5) return;
-    const ref = q.grande || !destacado ? seccion : abanico;
-    if (cima(q.grande ? seccion : ref) >= P.nav - 4 && base(q.grande ? pieD : marcas) <= P.vh) return;
+    const ref = q.grande ? $("#destacado") : seccion;
+    if (cima(ref) >= P.nav - 4 && base(q.grande ? pieD : marcas) <= P.vh) return;
     scrollTo({ top: Math.round(cima(ref) + scrollY - P.nav + 1), behavior: "instant" }); medir();
   }
 
@@ -1354,6 +1354,6 @@
   if (directo) { // enlace directo a un trabajo
     try { history.replaceState(null, "", ruta()); } catch (e) {}
     raw = 2; piezas.forEach((o) => (o.en = 1)); const q = alMedio(directo);
-    scrollTo({ top: Math.round(cima(q.grande || !destacado ? seccion : abanico) + scrollY - P.nav + 1), behavior: "instant" }); medir(); abrir(q);
+    scrollTo({ top: Math.round(cima(q.grande ? $("#destacado") : seccion) + scrollY - P.nav + 1), behavior: "instant" }); medir(); abrir(q);
   }
 })();

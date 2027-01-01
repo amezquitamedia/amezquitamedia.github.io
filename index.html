@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="styles.css?v=20270101c">
+  <link rel="stylesheet" href="styles.css?v=20270101d">
 </head>
 <body>
   <a class="skip" href="#trabajos">Saltar a los trabajos</a>
@@ -49,17 +49,6 @@
         <h2 id="trabajos-titulo" class="section-title">Trabajos</h2>
       </div>
 
-      <!-- El trabajo destacado: solo y en grande, antes del arco -->
-      <div class="destacado" id="destacado" hidden>
-        <div class="dest-caja" id="dest-caja">
-          <span class="dar" id="dar-d" aria-hidden="true"><i class="gota vidrio"></i><svg viewBox="0 0 24 24"><path d="M8 5.200v13.600l11-6.800z"/></svg></span>
-        </div>
-        <div class="dest-pie" id="dest-pie">
-          <div><p class="cat" id="d-cat"></p><h3 id="d-nom"></h3></div>
-          <p class="desc" id="d-desc"></p>
-        </div>
-      </div>
-
       <div class="abanico" id="abanico">
         <div class="filters vidrio grupo" id="filtros" role="group" aria-label="Filtrar los reels por categoría"></div>
         <div class="arco-caja" id="arco-caja">
@@ -74,6 +63,17 @@
           <p class="desc" id="a-desc"></p>
         </div>
         <div class="marcas" id="marcas" aria-hidden="true"></div>
+      </div>
+
+      <!-- El trabajo destacado: solo y en grande, debajo del arco -->
+      <div class="destacado" id="destacado" hidden>
+        <div class="dest-caja" id="dest-caja">
+          <span class="dar" id="dar-d" aria-hidden="true"><i class="gota vidrio"></i><svg viewBox="0 0 24 24"><path d="M8 5.200v13.600l11-6.800z"/></svg></span>
+        </div>
+        <div class="dest-pie" id="dest-pie">
+          <div><p class="cat" id="d-cat"></p><h3 id="d-nom"></h3></div>
+          <p class="desc" id="d-desc"></p>
+        </div>
       </div>
 
       <div class="empty" id="vacio" hidden>
@@ -161,7 +161,7 @@
   <div class="escena regla" id="regla" aria-hidden="true"><div class="nombre"><p class="cat"></p><h3></h3><p class="desc"></p></div></div>
   <div class="sonda" id="sonda" aria-hidden="true"></div>
 
-  <script src="videos.js?v=20270101c"></script>
-  <script src="app.js?v=20270101c"></script>
+  <script src="videos.js?v=20270101d"></script>
+  <script src="app.js?v=20270101d"></script>
 </body>
 </html>

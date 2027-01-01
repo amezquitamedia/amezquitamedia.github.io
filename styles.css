@@ -114,7 +114,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .nav-links { padding: 0 4px; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 400; }
 .nav-fila { position: relative; display: flex; border-radius: 999px; }
 .nav-links a { position: relative; z-index: 1; display: flex; align-items: center; height: 46px; padding: 0 20px; color: #fff; transition: color 0.12s, scale 0.3s var(--ease); }
-.nav-links a[aria-current] { color: #000; transition: color 0.12s 0.07s, scale 0.3s var(--ease); font-weight: 500; }
+.nav-links a[aria-current] { color: #000; transition: color 0.12s 0.07s, scale 0.3s var(--ease); } /* mismo grosor siempre: si cambia, la barra se ensancha al bajar */
 .nav-links a:active { scale: 0.95; }
 /* el logo es un botón más: el mismo vidrio y los mismos gestos, también si se toca el nombre */
 @media (hover: hover) and (pointer: fine) {
@@ -182,7 +182,7 @@ section { scroll-margin-top: calc(var(--nav, 72px) - 1px); }
 .section-title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 7vh, 72px); line-height: 1; }
 
 /* El destacado: solo, a todo el ancho que cabe con su texto (app.js calcula --dw) */
-.destacado { margin-bottom: clamp(90px, 15vh, 170px); }
+.destacado { margin-top: clamp(90px, 15vh, 170px); }
 .dest-caja { position: relative; z-index: 1; margin-inline: calc(var(--pad) * -1); }
 .dest-caja.encima { z-index: 13; }
 .dest-pie { width: var(--dw, 100%); margin: 0 auto; padding-top: 18px; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
@@ -270,7 +270,7 @@ section { scroll-margin-top: calc(var(--nav, 72px) - 1px); }
 @media (max-width: 760px) {
   .work { padding-bottom: 70px; }
   .section-head { padding: 14px 0; } .section-title { font-size: 40px; }
-  .destacado { margin-bottom: 76px; }
+  .destacado { margin-top: 76px; }
   .dest-pie { display: block; text-align: center; padding-top: 16px; }
   .dest-pie .desc { margin-top: 5px; padding: 0; }
   .filters { margin-bottom: 16px; } .filters button { padding: 0 clamp(10px, 2.55vw, 16px); font-size: clamp(12px, 3.15vw, 13.5px); }
@@ -323,7 +323,7 @@ section { scroll-margin-top: calc(var(--nav, 72px) - 1px); }
     }
   }
 }
-@keyframes asoma { from { opacity: 0.15; transform: translateY(26px); } }
+@keyframes asoma { from { opacity: 0.15; } } /* solo luz: las letras no se mueven de su sitio */
 
 /* ---------- Lo que acompaña al video ----------
    La pieza es la del arco, que ha crecido. app.js deja aquí la medida de su cuadro:

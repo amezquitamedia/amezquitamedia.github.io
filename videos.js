@@ -6,7 +6,7 @@
 
    • El ORDEN de la lista es el orden en que salen en la página
      (el que lleva  destacado: true  va aparte: solo y en
-     grande, antes del arco; los demás forman el arco).
+     grande, debajo del arco; los demás forman el arco).
    • Para quitar un video: borra su bloque { ... }, o ponle
      oculto: true  para guardarlo sin mostrarlo.
 
@@ -23,7 +23,8 @@
      miniatura    (opcional) "miniaturas/mi-video.jpg" o una URL.
                   YouTube, Vimeo y Drive la sacan solos si no pones nada.
      destacado    true para el trabajo principal (solo uno). Sin ninguno,
-                  la sección empieza directamente en el arco.
+                  solo se ve el arco.
+     rotulo       (opcional) lo que se lee encima del nombre del destacado
      oculto       true para no mostrarlo
 
    Extras opcionales (si faltan, la página funciona igual):
@@ -60,6 +61,7 @@ window.VIDEOS = [
     tira: "tiras/julian-diasa-video-de-ventas.jpg",
     duracion: 381.3,
     destacado: true,
+    rotulo: "Destacado · Video de ventas",
   },
   {
     titulo: "Directed by Owen",
