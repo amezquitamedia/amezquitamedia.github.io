@@ -137,7 +137,7 @@ window.VIDEOS = [
     formato: "vertical",
     fuente: "videos/delia-inmobiliaria.mp4",
     // Copia en Drive: https://drive.google.com/file/d/1pfc6yhlwaSP2Vks8vd9ejWg-yFy1PtPJ/view
-    miniatura: "miniaturas/delia-inmobiliaria.jpg",
+    miniatura: "miniaturas/delia-buscas-duplex.jpg",
     clip: "clips/delia-inmobiliaria.mp4",
     tira: "tiras/delia-inmobiliaria.jpg",
     duracion: 25.9,
