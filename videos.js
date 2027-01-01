@@ -113,7 +113,7 @@ window.VIDEOS = [
     formato: "vertical",
     fuente: "videos/stefy-marca-personal.mp4",
     // Copia en Drive: https://drive.google.com/file/d/1oyoTq8Blg33JDU-mNRkB3UHe-spfgXlM/view
-    miniatura: "miniaturas/stefy-marca-personal.jpg",
+    miniatura: "miniaturas/stefy-dios.jpg",
     clip: "clips/stefy-marca-personal.mp4",
     tira: "tiras/stefy-marca-personal.jpg",
     duracion: 26.5,
@@ -125,7 +125,7 @@ window.VIDEOS = [
     formato: "vertical",
     fuente: "videos/jan-funnels.mp4",
     // Copia en Drive: https://drive.google.com/file/d/1pX-_0c_EIear4NbNBDGTe65wjMjnnsFK/view
-    miniatura: "miniaturas/jan-funnels.jpg",
+    miniatura: "miniaturas/jan-producto-o-servicio.jpg",
     clip: "clips/jan-funnels.mp4",
     tira: "tiras/jan-funnels.jpg",
     duracion: 31.1,
