@@ -64,7 +64,7 @@ window.VIDEOS = [
     rotulo: "Destacado · Video de ventas",
   },
   {
-    titulo: "Directed by Owen",
+    titulo: "Owen - Cliente",
     descripcion: "Reel de 60 segundos con gráficas animadas a medida, subtítulos en movimiento y diseño de sonido.",
     categoria: "Negocios",
     formato: "vertical",
