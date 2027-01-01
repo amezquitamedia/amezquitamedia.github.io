@@ -62,6 +62,16 @@ window.VIDEOS = [
     destacado: true,
   },
   {
+    titulo: "Directed by Owen",
+    descripcion: "Reel de 60 segundos con gráficas animadas a medida, subtítulos en movimiento y diseño de sonido.",
+    categoria: "Negocios",
+    formato: "vertical",
+    fuente: "videos/directed-by-owen.mp4",
+    miniatura: "miniaturas/directed-by-owen.jpg",
+    tira: "tiras/directed-by-owen.jpg",
+    duracion: 60.5,
+  },
+  {
     titulo: "Llados - Cliente",
     descripcion: "Reel de marca personal con subtítulos animados y ritmo dinámico.",
     categoria: "Marca personal",
